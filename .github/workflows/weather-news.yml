@@ -1,0 +1,42 @@
+name: Weather and News Mail
+
+on:
+  schedule:
+    - cron: "15 1 * * *"
+    - cron: "15 12 * * *"
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: "Print report without sending email"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install python-dotenv
+
+      - name: Fetch weather and news
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: |
+          if [ "${{ inputs.preview }}" = "true" ]; then
+            python main.py --preview
+          else
+            python main.py
+          fi
