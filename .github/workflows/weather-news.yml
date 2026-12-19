@@ -1,9 +1,9 @@
 name: Weather and News Mail
 
-on:
+oon:
   schedule:
-    - cron: "15 1 * * *"
-    - cron: "15 12 * * *"
+    - cron: "45 0 * * *"
+    - cron: "45 11 * * *"
   workflow_dispatch:
     inputs:
       preview:
